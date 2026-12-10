@@ -99,6 +99,22 @@ Shape that earns its keep:
 ⚠️ **A measurement that is not instrumented is an opinion**, and concluding from absence is not
 concluding. "No errors and memory free" rules memory out. It does not rule anything in.
 
+## Worktrees and side sessions
+
+A linked git worktree holds only what git tracks. A repo that ignores `docs/`, or a pitch not yet
+committed, leaves a worktree session without its pitch, plans and research. The plugin's SessionStart
+hook names the main checkout's `docs/` path when that happens; this is what to do with it.
+
+- **A brief for a side session names every doc by its absolute path** in the main checkout, not
+  `docs/plans/...`. A relative path resolves against the worktree, where the file is not.
+- **Docs are read and updated where they live.** When `docs/` is untracked, the main checkout's copy is
+  the only one: a slice's `status:` is edited there, not recreated in the worktree.
+- **The board syncs from the main checkout only**, after the merge. The `board` skill refuses inside a
+  worktree, because the uuids it writes are tracked and the board is not.
+- **A hand-over leads with the result.** The first lines of a side session's report are what reaches
+  the session that started it, so they say what was done (commit, PR, the number that proves it) and
+  the absolute path of any note it left. The narrative comes after, or in the note.
+
 ## The two folders this loop does not produce
 
 `roadmap/` answers "what is done and what is next". It is a view, rewritten rather than appended, so it
