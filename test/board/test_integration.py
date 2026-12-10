@@ -101,6 +101,26 @@ class SinglePassTest(IntegrationCase):
         self.assertIn("card create", str(caught.exception))
 
 
+class VerifiedTest(IntegrationCase):
+    def test_a_card_moved_to_done_on_the_board_is_flagged_in_the_same_sync(self):
+        self.write(("plans", "alpha", "slice-01-a.md"),
+                   "---\nstatus: done\nverified: 2026-12-10 abc123 pytest: 3 passed\n---\n\n# Slice 01\n")
+        moved = self.write(("plans", "alpha", "slice-02-b.md"), "---\nstatus: todo\n---\n\n# Slice 02\n")
+        Board.init(self.board, "Work", "HEX")
+        first = Board.sync(self.docs, self.board, "Work")
+        self.assertEqual([], first.unverified)
+
+        with open(moved, encoding="utf-8") as fh:
+            uuid = Board.Frontmatter.parse(fh.read())[0]["kanban"]
+        os.utime(moved, (0, 0))  # the board's move must be the newer evidence
+        subprocess.check_call(["kanban", self.board, "card", "update", uuid, "--status", "done"],
+                              stdout=subprocess.DEVNULL)
+
+        r = Board.sync(self.docs, self.board, "Work")
+
+        self.assertEqual([(moved, "done without a verified: record")], r.unverified)
+
+
 class RebuildTest(IntegrationCase):
     def test_deleting_the_board_and_re_syncing_reproduces_it_with_statuses(self):
         self.write(("pitches", "alpha.md"), "---\nstatus: active\n---\n\n# Alpha\n")

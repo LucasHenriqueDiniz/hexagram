@@ -31,12 +31,12 @@ and Claude Code answers it directly:
 
 The plugin still installs, its skills still load, and that server never starts.
 
-⚠️ **Only the exact name works.** Measured: `plugin:cloudflare:*`, a bare `cloudflare-api`, and
+**Only the exact name works.** Measured: `plugin:cloudflare:*`, a bare `cloudflare-api`, and
 `{"pluginName": "cloudflare"}` each deny nothing and fail silently — five servers before, five
 after. The name is `plugin:<plugin>:<server>`, exactly as `claude mcp list` prints it. Because a
 typo is indistinguishable from a decision, **generate this list; never type it.**
 
-⚠️ **This is per SERVER, not per plugin.** That matters: `cloudflare` ships five servers of which one
+**This is per SERVER, not per plugin.** That matters: `cloudflare` ships five servers of which one
 answers unauthenticated and four do not, so the right answer is to deny four and keep one — a
 distinction no plugin-level switch can express.
 
@@ -59,7 +59,7 @@ e = d["plugins"].get("hexagram@hexagram") or []
 print(e[0]["installPath"] + "/skills/setup-machine/plugins.json" if e else "")')"
 ```
 
-⚠️ **Never find the installed version by picking the newest cache directory.** An update leaves the
+**Never find the installed version by picking the newest cache directory.** An update leaves the
 old one in place with the same mtime, so `ls -t` chooses by tie-break and is wrong about half the
 time. `installed_plugins.json` is the record of what is loaded.
 
@@ -99,7 +99,7 @@ Then say out loud, in one line each:
   on every prompt, every file edit, and every Bash call. Worth having; not worth discovering by
   noticing sessions got slower.
 
-⚠️ **Do not state a skill count.** The manifest records *what kind* of thing each plugin delivers,
+**Do not state a skill count.** The manifest records *what kind* of thing each plugin delivers,
 not how many, and on a fresh machine nothing is cached yet — any number here would be invented.
 Count in step 5, after installing, where counting is possible.
 
@@ -117,7 +117,7 @@ print("\n".join(p["name"] for p in json.load(open(sys.argv[1]))["plugins"]))' "$
 done
 ```
 
-⚠️ **Never write `<name>` inside a runnable block.** `bash -n` accepts it — `<` is a redirection, not
+**Never write `<name>` inside a runnable block.** `bash -n` accepts it — `<` is a redirection, not
 a syntax error — so the line looks fine, runs, fails with `name: No such file or directory`, and
 never reaches `claude`. A placeholder that passes the syntax check is worse than one that does not.
 
@@ -163,7 +163,7 @@ Merge that array into `~/.claude/settings.json` **with a JSON tool, never by rep
 very likely already holds unrelated entries, and overwriting it silently re-enables whatever was
 there.
 
-⚠️ **Say what each denial costs, before writing it.** A denied server whose capability nothing else
+**Say what each denial costs, before writing it.** A denied server whose capability nothing else
 provides is a capability the machine no longer has. That is a fine trade when the server was dead
 anyway; it is a bad one made silently. Print the list and the reason for each, then write.
 
@@ -232,25 +232,24 @@ diff <(python3 -m json.tool "$MANIFEST") <(python3 -m json.tool /tmp/plugins.new
   && echo "no change" || echo "review the diff, then: cp /tmp/plugins.new.json $MANIFEST"
 ```
 
-⚠️ **`mcp_servers` is what the deny list is generated from**, so a wrong entry there is a server that
+**`mcp_servers` is what the deny list is generated from**, so a wrong entry there is a server that
 silently stays on. Read `plugin.json`'s `mcpServers` field, not a root `.mcp.json` — supabase
 declares its server at `./agents/claude/.mcp.json`, and a root-only check finds nothing and reports a
 strip that never happened.
 
-⚠️ **`requires`, `install` and `caveat` cannot be derived** and are kept by hand. `requires` holds
+**`requires`, `install` and `caveat` cannot be derived** and are kept by hand. `requires` holds
 binary names a `which` can test. `install` holds the command that provides them, so that a missing
 binary is reported with its fix attached rather than as a dead end — measure it against the machine
 before recording it, the way the two LSP entries were resolved through their symlinks. `caveat` holds a cost that cannot be tested — a version floor, a runtime
 expense — and is printed in step 2 rather than checked, because a check that cannot fail correctly is
 worse than an honest sentence.
 
-## What this skill used to do, and why it does not
+## Why a deny list and not forks
 
-It used to derive MCP-stripped **forks**: copy each plugin out of the cache, delete its `.mcp.json`,
-publish a second marketplace of the copies, install from there, and re-derive the whole tree on a
-schedule so upstream fixes arrived.
-
-`deniedMcpServers` does the same job in one settings key, and does it better:
+The other way to drop a plugin's MCP servers is to derive **forks**: copy each plugin out of the cache,
+delete its `.mcp.json`, publish a second marketplace of the copies, install from there, and re-derive
+the whole tree on a schedule so upstream fixes arrive. `deniedMcpServers` does the same job in one
+settings key, and does it better:
 
 | | forks | `deniedMcpServers` |
 |---|---|---|
@@ -258,13 +257,6 @@ schedule so upstream fixes arrived.
 | moving parts | a script, a second marketplace, a scheduled job, machine-local config, prune, heal | a list |
 | upstream fixes | arrive when the job re-derives | arrive with `claude plugin update` |
 | worst failure | a partial copy installs cleanly, delivers nothing, and keeps its MCP server | a typo denies nothing |
-
-⚠️ **The fork mechanism's failures are the general shape of derived artefacts, and worth remembering
-even though the code is gone.** A `cp -R` that died partway left a directory holding `plugin.json`
-and `.mcp.json` and no skills; it installed fine, so the swap removed the working upstream copy and
-the machine kept the very server the mechanism existed to remove. Pruning a fork whose plugin was
-installed left that plugin loading nothing at all. Both were invisible to reading and to `bash -n`,
-and surfaced only by running the thing against the real CLI.
 
 **A derived artefact nobody re-verifies looks exactly like one that works.** Prefer the mechanism the
 platform maintains over the one you keep current yourself.

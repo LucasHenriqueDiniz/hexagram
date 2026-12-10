@@ -8,7 +8,7 @@ allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 
 Write the record for `$ARGUMENTS` into `docs/postmortem/<slug>.md`.
 
-⚠️ **`$ARGUMENTS` is empty when this skill fires on its own** rather than being typed as a slash
+**`$ARGUMENTS` is empty when this skill fires on its own** rather than being typed as a slash
 command — the sentence above then has its object missing. When it is empty, take the subject from
 the conversation instead, and if that is not clear either, ask for it in one line before writing
 anything. (`${ARGUMENTS:-…}` does not help: the harness substitutes the bare name, not the brace
@@ -25,7 +25,7 @@ form.)
 | a migration or a move | `kind/migration` | data moved, a service moved, a rename landed |
 | **a claim that was wrong** | `kind/wrong-claim` | you asserted something, acted on it, and it was false |
 
-⚠️ **The last one is the one people skip, and it is worth the most.** Shipped code explains itself; a
+**The last one is the one people skip, and it is worth the most.** Shipped code explains itself; a
 wrong measurement leaves nothing behind unless you write it down, and it is exactly the mistake that
 repeats.
 
@@ -46,7 +46,7 @@ cost: "a day"                # optional, and worth it when it was real
 ---
 ```
 
-⚠️ **Tag the failure mode, not just the component.** `area/infra` finds it when you are working on
+**Tag the failure mode, not just the component.** `area/infra` finds it when you are working on
 infra. `dns` finds it when the next thing is a DNS problem, which is when you actually need it.
 
 ## Before writing, gather what is true
@@ -102,15 +102,15 @@ Write it as a table, because the useful form is a pairing:
 | a number quoted between documents | a command in the checklist |
 | a path written out by hand | a path derived from the script's own location |
 
-⚠️ **If that table is empty, the postmortem is not finished.** A retrospective with no change behind it
+**If that table is empty, the postmortem is not finished.** A retrospective with no change behind it
 is a diary entry, and the same thing happens again.
 
 ## Two habits that keep these honest
 
-⚠️ **Concluding from absence is not concluding.** "No errors and memory free" rules memory out. It does
+**Concluding from absence is not concluding.** "No errors and memory free" rules memory out. It does
 not rule anything in. Say which it is.
 
-⚠️ **A measurement that is not instrumented is an opinion.** If a finding rests on watching something
+**A measurement that is not instrumented is an opinion.** If a finding rests on watching something
 and forming an impression, say so, and say what instrumenting it would have cost.
 
 **Record the episode you cannot explain rather than tidying it away.** An anomaly with no model is an
@@ -143,6 +143,6 @@ as one thing a year later:
 `docs/postmortem/<slug>.md`. Link it from the plan or the decision record it closes, and from the
 roadmap if it changed what comes next. See the `workflow` skill for how it sits in the loop.
 
-⚠️ **A postmortem stays in the same branch as the work it closes.** Where a repo separates client work
+**A postmortem stays in the same branch as the work it closes.** Where a repo separates client work
 under `docs/clients/<client>/`, the postmortem for a client pitch goes in
 `docs/clients/<client>/postmortem/` and **never** in the house folder.

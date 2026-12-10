@@ -47,7 +47,7 @@ The two look alike, and the difference is whether the foreign-language text is *
 
 When a kept literal is not already obvious, add a short English gloss in parentheses — a reader should never need the other language to follow the sentence. Foreign phrases in ordinary English use (*à la carte*) and proper nouns (São Paulo) are not foreign-language text for this purpose.
 
-⚠️ **Gloss, do not infer.** A gloss states what the literal says. Anything beyond that is inference wearing translation's clothes, A gloss of `Saldo devedor` is "outstanding balance", not "outstanding balance, already overdue" — the second half is read off context the label never carried.
+**Gloss, do not infer.** A gloss states what the literal says. Anything beyond that is inference wearing translation's clothes, A gloss of `Saldo devedor` is "outstanding balance", not "outstanding balance, already overdue" — the second half is read off context the label never carried.
 
 ## Published history stays
 
@@ -61,7 +61,7 @@ A retroactive sweep is a separate, deliberate job, not something to do in passin
 
 - **Decide "quote vs literal" before dispatching anything.** It is the rule that makes the work tractable, and without it every ambiguous line becomes a fresh argument.
 - **Reading beats grepping.** Placeholders, half-translated phrases and section headings often carry no accents, so no regex finds them. A word-boundary grep also produces false positives that inflate the count — `\bcom\b` matches `example.com`.
-- ⚠️ **Consistency across slices is not delegable.** The same quoted sentence living in three files will come back rendered three different ways from three parallel workers. Reconciling them is the integrator's job, and it is the real cost of parallelising the sweep.
+- **Consistency across slices is not delegable.** The same quoted sentence living in three files will come back rendered three different ways from three parallel workers. Reconciling them is the integrator's job, and it is the real cost of parallelising the sweep.
 - **Verify what fails silently:** every fenced code block byte-identical to `HEAD` (they are copied source, and evidence), and no `[[note#heading]]` link anywhere before renaming a heading.
 
 ## Verification

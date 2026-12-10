@@ -141,6 +141,7 @@ Same pattern for any pure transformation currently requires a framework type inp
 - Mock external APIs — **never hit real third parties** in unit or integration tests
 - Use a **separate test database** for integration tests (never shared with dev)
 - **No placeholder tests.** `assert!(true)` or empty `describe()` blocks are dead code — delete or write real tests
+- **A gate that did not run fails.** A check someone reads as a verdict — a CI step, a pre-merge script, a slice's `Done when` — exits non-zero and says why when its tool, browser, binary or network is missing. Passing quietly is worse than having no gate, because it occupies the place of the proof. A test runner's reported `skipped` count is visible, so a declared skip is not this; a silent `exit 0` is
 - New use case shipped without a test: **blocked** at pre-PR review
 - E2E tests run fast enough to block on CI; integration tests might run on a schedule if slow
 

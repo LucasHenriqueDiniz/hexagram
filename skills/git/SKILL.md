@@ -18,7 +18,7 @@ a linked profile anyway**. That is visible, permanent, and not undone by rewriti
 rewritten commits stay reachable by SHA in cached views until the host purges them, which is why the
 cheap-looking fix is often recreating the repository.
 
-⚠️ **This rule is not enforced by being written here.** A rule in a file applies only where the file
+**This rule is not enforced by being written here.** A rule in a file applies only where the file
 was copied. What enforces it is `.githooks/commit-msg`, wired with `git config core.hooksPath
 .githooks` — or `--global` pointing at a shared directory, which covers every repo on the machine at
 once. It strips the trailer no matter who commits. The plugin's
@@ -64,7 +64,7 @@ git -C "$sub" merge-base --is-ancestor "$sha" origin/main \
   && echo ok || echo "MISSING: $sha is not on the submodule's remote"
 ```
 
-⚠️ **Reachable, not equal.** Comparing the gitlink to the remote's *tip* fails on any umbrella that
+**Reachable, not equal.** Comparing the gitlink to the remote's *tip* fails on any umbrella that
 deliberately pins an older commit, which clones perfectly. And always print on failure: silence is
 indistinguishable from a typo in the path.
 
@@ -72,10 +72,10 @@ indistinguishable from a typo in the path.
 `git submodule sync`. Never hand-edit `.gitmodules` for a move; use `git submodule set-url` to change a
 remote.
 
-⚠️ **A submodule whose history is large and generated wants `shallow = true`** in `.gitmodules`, or
+**A submodule whose history is large and generated wants `shallow = true`** in `.gitmodules`, or
 every clone drags the whole thing along.
 
-⚠️ **A private submodule needs a token in CI.** The default checkout credential does not reach a second
+**A private submodule needs a token in CI.** The default checkout credential does not reach a second
 private repo, and the failure reads as a missing directory rather than a permission error.
 
 ## Rewriting published history

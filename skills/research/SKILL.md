@@ -8,7 +8,7 @@ allowed-tools: WebSearch, WebFetch, Read, Write, Bash, Glob, Grep
 
 Answer the question in `$ARGUMENTS` well enough to decide, and leave every source behind.
 
-⚠️ **`$ARGUMENTS` is empty when this skill fires on its own** rather than being typed as a slash
+**`$ARGUMENTS` is empty when this skill fires on its own** rather than being typed as a slash
 command — the sentence above then has its object missing. When it is empty, take the subject from
 the conversation instead, and if that is not clear either, ask for it in one line before writing
 anything. (`${ARGUMENTS:-…}` does not help: the harness substitutes the bare name, not the brace
@@ -48,7 +48,7 @@ it as `YYYY-MM-DD-<topic>/` when the answer will age — a price, a limit, a ven
 `docs/clients/<client>/research/<topic>/`, where a repo separates client work that way. See the
 `workflow` skill.
 
-⚠️ **A fetch file is a record, not a summary.** Keep what the page actually said, quoted. The reason to
+**A fetch file is a record, not a summary.** Keep what the page actually said, quoted. The reason to
 keep it is that the page will change, be paywalled, or disappear, and then this file is the only
 evidence the claim ever had.
 
@@ -112,7 +112,7 @@ read**, and saying so is more useful than implying otherwise.
 | `<area>` | the part of the system it touches: `area/infra`, `area/data`, `area/frontend` |
 | `status/superseded` | added when a later research replaces this one. **The file stays** |
 
-⚠️ **A research note is never deleted when the decision changes.** It becomes the record of why the
+**A research note is never deleted when the decision changes.** It becomes the record of why the
 decision used to be different. Mark it superseded, link forward to what replaced it, leave it.
 
 ## Method
@@ -127,10 +127,10 @@ decision used to be different. Mark it superseded, link forward to what replaced
 5. **Measure rather than cite where you can.** A number you produced beats a number you found, and it is
    the only kind that is true of *your* setup.
 
-⚠️ **Say which numbers are measured and which are estimated.** A table where the reader cannot tell is
+**Say which numbers are measured and which are estimated.** A table where the reader cannot tell is
 worse than no table.
 
-⚠️ **Record what you could not establish.** "No primary source found for X" is a finding, and it saves
+**Record what you could not establish.** "No primary source found for X" is a finding, and it saves
 the next person the same dead end.
 
 **Go looking for the strongest case against your own conclusion** when the answer matters. If you
@@ -143,6 +143,6 @@ Link the aggregate from whatever it unblocked — the decision record, the plan,
 `[[wiki-link]]`. Research nobody can reach from the work it enabled gets redone by the next person who
 needs it.
 
-⚠️ **If the note stops being useful once the decision is made, it is research. If it will still be
+**If the note stops being useful once the decision is made, it is research. If it will still be
 useful a year from now on a different project, it is `docs/research/study/` instead.** Same shape,
 different shelf. See the `workflow` skill.

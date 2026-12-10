@@ -187,6 +187,7 @@ class Report:
         self.written = 0
         self.orphans = []
         self.conflicts = []
+        self.unverified = []
 
     def merge(self, other):
         merged = Report()
@@ -198,7 +199,46 @@ class Report:
         merged.conflicts = self.conflicts + [
             c for c in other.conflicts if c not in self.conflicts
         ]
+        merged.unverified = other.unverified
         return merged
+
+
+# `verified:` is the record that a slice's "Done when" actually ran: the date,
+# the commit, what ran, and the number it printed, written by hand at close.
+#
+#     verified: 2026-12-10 1401945 python3 test/run.py: 95 passed
+#
+# A RECORD, NOT A RUNNER. The sync never executes the line: half of the "Done
+# when" lines measured across 370 slices are prose or device checks, and running
+# shell out of markdown would turn a document into an attack surface. All it
+# checks is that the record exists and starts with a date.
+#
+# Opt-in by use: until one slice in the repo carries the key, nothing is
+# reported, so a repo that never adopted it pays nothing.
+VERIFIED = re.compile(r"^\d{4}-\d{2}-\d{2}\s+\S")
+
+
+def unverified(docs, final_status=None):
+    """Pure: -> [(path, reason)] for done slices without a usable record.
+
+    ``final_status`` maps a path to the status this pass leaves in its file, so
+    a card moved to Complete on the board is judged as done in the same run.
+    """
+    final_status = final_status or {}
+    slices = [d for d in docs if d.kind == "slice"]
+    if not any("verified" in d.data for d in slices):
+        return []
+
+    found = []
+    for d in slices:
+        if final_status.get(d.path, d.status) != "done":
+            continue
+        record = str(d.data.get("verified") or "").strip()
+        if not record:
+            found.append((d.path, "done without a verified: record"))
+        elif not VERIFIED.match(record):
+            found.append((d.path, "verified: does not start with a YYYY-MM-DD date"))
+    return found
 
 
 class KanbanMissing(Exception):
@@ -490,6 +530,7 @@ def _pass(docs_root, board_file, board_name):
     cards = api.run("card", "list", "--board", board_name)["items"]
     columns = api.run("column", "list", "--board", board_name)["items"]
     report = Report()
+    final_status = {}
 
     for op in reconcile(docs, cards, columns):
         if op.kind == "create":
@@ -513,13 +554,64 @@ def _pass(docs_root, board_file, board_name):
             report.moved += 1
         elif op.kind == "write_file":
             write_back(op.doc, {"status": op.status})
+            final_status[op.path] = op.status
             report.written += 1
         elif op.kind == "orphan":
             report.orphans.append(op.uuid)
         elif op.kind == "conflict":
             report.conflicts.append(op.paths)
 
+    report.unverified = unverified(docs, final_status)
     return report
+
+
+def _git(cwd, *args):
+    """-> stdout stripped, or None when git is absent or the call fails."""
+    try:
+        proc = subprocess.run(["git"] + list(args), cwd=cwd,
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+    if proc.returncode != 0:
+        return None
+    return proc.stdout.decode("utf-8", "replace").strip()
+
+
+def linked_worktree(path):
+    """-> (worktree, main_checkout) when ``path`` sits in a linked git worktree,
+    else None.
+
+    ⚠️ THE BOARD BELONGS TO ONE CHECKOUT, AND THE UUIDS DO NOT. `.kanban.json`
+    is gitignored, so each checkout has its own -- and a linked worktree has
+    none. The `kanban:` uuid, though, lives in tracked markdown. `--init` in a
+    worktree therefore builds a second board, writes its uuids into the slices,
+    and the merge carries them home, where the main board has never heard of
+    them: measured, 2 slices became 4 cards (2 orphans) and every uuid changed
+    twice. Sharing main's board is worse, because `status:` travels back from
+    the board and would land in main's markdown before the branch is merged.
+    So the sync refuses here, and runs from the main checkout after merge.
+
+    A linked worktree is the one place `--git-dir` and `--git-common-dir`
+    differ. Both are resolved to absolute paths before comparing, because git
+    prints them relative to the cwd in the main checkout and absolute in a
+    worktree. Not a git repo, or no git at all, is not a worktree.
+    """
+    where = path if os.path.isdir(path) else os.getcwd()
+    git_dir = _git(where, "rev-parse", "--git-dir")
+    common = _git(where, "rev-parse", "--git-common-dir")
+    if not git_dir or not common:
+        return None
+    git_dir = os.path.realpath(os.path.join(where, git_dir))
+    common = os.path.realpath(os.path.join(where, common))
+    if git_dir == common:
+        return None
+
+    worktree = _git(where, "rev-parse", "--show-toplevel") or where
+    # The first entry of `worktree list` is always the main checkout.
+    listing = _git(where, "worktree", "list", "--porcelain") or ""
+    first = next((line[len("worktree "):] for line in listing.splitlines()
+                  if line.startswith("worktree ")), None)
+    return worktree, first or os.path.dirname(common)
 
 
 def main(argv):
@@ -536,6 +628,17 @@ def main(argv):
         sys.stderr.write("--init needs a prefix\n")
         return 2
 
+    # Before anything reads or writes: a refusal must leave every file alone.
+    linked = linked_worktree(docs_root)
+    if linked:
+        sys.stderr.write(
+            "Refusing to sync from a linked worktree ({}).\n"
+            "The board lives in the main checkout and the kanban: uuids land in "
+            "tracked markdown, so a board built here turns into duplicate cards "
+            "after the merge. Nothing was read or written.\n"
+            "Merge this branch, then sync from: {}\n".format(*linked))
+        return 3
+
     try:
         if do_init:
             init(board_file, board_name, prefix)
@@ -546,6 +649,8 @@ def main(argv):
             sys.stderr.write("orphan card (not deleted): {}\n".format(uuid))
         for paths in r.conflicts:
             sys.stderr.write("conflict: {} claim the same card\n".format(" and ".join(paths)))
+        for path, reason in r.unverified:
+            sys.stderr.write("unverified: {}: {}\n".format(path, reason))
         return 0 if not r.conflicts else 1
     except KanbanMissing:
         sys.stderr.write("kanban is not on PATH, so nothing was read or written.\n"

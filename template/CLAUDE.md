@@ -20,6 +20,7 @@ live in one place and every repo picks up the same version.
 | `workflow` | pitch → research → decision → plan → implement → postmortem |
 | `git` | committing, branching, submodule ordering, rewriting history |
 | `pitch` | `/hexagram:pitch` — the document that opens a piece of work |
+| `board` | `/hexagram:board` — the plan's slices as a kanban board. Sync from the main checkout only |
 | `setup-machine` | the plugin set this house installs, and which MCP servers are worth keeping |
 | `research` | a decision depends on something you do not know yet |
 | `postmortem` | something shipped, or a claim turned out wrong |

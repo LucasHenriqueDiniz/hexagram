@@ -30,7 +30,7 @@ writing anything — a pitch invented from an empty prompt is a template with a 
 **Leave `kanban:` empty.** The `board` skill fills it with the card uuid on its first sync, and
 nothing else should ever write it. A repo that does not use the board simply leaves it blank.
 
-⚠️ **A new pitch is always born in the root of that folder with `status: active`**, because it is
+**A new pitch is always born in the root of that folder with `status: active`**, because it is
 being written now, about work that matters now. `future/` and `archive/` are where a pitch *moves*
 later, never where it starts. If those folders exist, `docs/pitches/README.md` says what each one
 means in this repo.
@@ -85,8 +85,15 @@ renames are a `git mv` and some are a data migration).
 
 What proves it works, at which layer. See the `testing` skill.
 
+## Exposure & Rollback
+
+Flag and its default, or none. Who gets it first. Reversible: yes, no or partial, and how —
+migrations and data writes especially. Any data shape or volume the code will not handle.
+Tooling or docs only: `Not applicable — <reason>`.
+
 ## Success Criteria
-- [ ] ...
+- [ ] SC-1: ...
+- [ ] SC-2: ...
 ````
 
 ## How to fill it
@@ -95,11 +102,18 @@ What proves it works, at which layer. See the `testing` skill.
    whose absence makes the rest worthless.
 2. Fill any other section the conversation already answers. **Leave the rest as the template** rather
    than inventing content — an invented scope is worse than an empty one, because it looks decided.
-3. ⚠️ **Scope is two lists or it is one wish.** The out-list is what stops the work growing quietly
+3. **Scope is two lists or it is one wish.** The out-list is what stops the work growing quietly
    between the pitch and the plan, so push for it even when the author only offered the in-list.
 4. Every open question becomes a line under **Research Needed**, and those lines are what step 2 of
    the `workflow` loop consumes.
-5. Link related notes with `[[wiki-links]]`, shortest form, no `.md`.
-6. Report the path you wrote, and say what is still a template so the author knows what to fill.
+5. **Exposure & Rollback is answered before the pitch is agreed**, even when the answer is
+   `Not applicable — <reason>`. "Can we undo this?" asked after a one-way migration has run is not a
+   question any more.
+6. **Each success criterion gets an id, `SC-n`, and the id never changes.** A slice names the criteria
+   it serves with `satisfies:`, and `coverage.py` in the `workflow` skill reports any criterion no
+   slice claims. Observable criteria only: "fast" is not one, "p95 under 200 ms on the staging bench"
+   is. A pitch small enough not to need the check can drop the ids, and the check then skips it.
+7. Link related notes with `[[wiki-links]]`, shortest form, no `.md`.
+8. Report the path you wrote, and say what is still a template so the author knows what to fill.
 
 **Get agreement on the pitch before moving on.** It is a proposal, not a record.

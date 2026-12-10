@@ -8,7 +8,7 @@ description: Use when writing or reviewing application code and a structural que
 **Canonical spec: <https://imgabriel.dev/architecture/>. Read it once.** This skill is the enforced
 summary: the invariants, the checks, and where a project records its own decisions.
 
-⚠️ **That page returns 403 to an agent fetcher and 200 to a browser.** Cloudflare bot management
+**That page returns 403 to an agent fetcher and 200 to a browser.** Cloudflare bot management
 blocks the `ClaudeBot` and `Claude-User` signatures, so a plain fetch fails and the failure looks
 like the page is gone rather than like a block. Fetch it with a browser User-Agent instead:
 
@@ -100,7 +100,7 @@ Transport machinery several adapters share (an HTTP client, a queue consumer, a 
 **library, not a layer**. Name it for what it is: `libs/http/`, never `libs/infrastructure/http/`, which
 names the layer twice and the thing once.
 
-⚠️ **No port and no adapter goes in there.** A port is a contract the core owns and the core lives in
+**No port and no adapter goes in there.** A port is a contract the core owns and the core lives in
 the service. Move a store port up and its domain types follow, then the types those reference, and a
 service that never touches that domain ends up compiling it. The service is one drawer and the library
 is the other. There is no third.
@@ -130,7 +130,7 @@ in the spec:
 
 ## Verification
 
-Layer violations are cheap to grep. ⚠️ `grep` exits 1 when it finds nothing, so a CI step running these
+Layer violations are cheap to grep. `grep` exits 1 when it finds nothing, so a CI step running these
 bare **fails when clean and passes when dirty** — wrap each in `! grep -q …`. Adjust the imports to the
 stack:
 
@@ -140,7 +140,7 @@ grep -rn  'from .adapters'                             src/application/  # must 
 grep -rnE 'uuid4|random\.|datetime\.(now|utcnow)|time\.time' src/domain/          # must be empty
 ```
 
-⚠️ **Structural ports have no `implements` to grep for.** A `Protocol` in Python or an interface in
+**Structural ports have no `implements` to grep for.** A `Protocol` in Python or an interface in
 Go is satisfied by shape, so text search cannot enumerate a port's implementations or prove that only
 the root constructs one. And where the type checker is optional, an unannotated call site is checked by
 nothing at all. Walk the syntax tree instead. The domain imports no adapter. Only use cases touch a

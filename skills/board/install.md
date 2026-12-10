@@ -60,7 +60,7 @@ kanban --version
 
 If that prints a version, `/hexagram:board` will run.
 
-⚠️ **A shell opened before step 2 will not see the binary.** rustup adds `~/.cargo/bin` to the
+**A shell opened before step 2 will not see the binary.** rustup adds `~/.cargo/bin` to the
 profile, and an already-running Claude Code session inherited the old `PATH`. If `kanban --version`
 says "command not found" immediately after a successful install, the install is fine and the session
 is stale — restart it, or `export PATH="$HOME/.cargo/bin:$PATH"` for the current one.

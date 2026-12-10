@@ -49,11 +49,19 @@ is the port somebody will want to split or merge, with the reason it stayed as i
 
 ## Decisions
 
-*Context, decision, and what it rules out. Newest first. A superseded entry stays, marked.*
+*Context, options, decision, and what it rules out. Newest first. A superseded entry stays, marked
+`Superseded by Dn`. The winner is the least new structure that survives the most robust option's
+failure modes; see the `workflow` skill.*
 
 ### D1 — `<title>`
 
-**Context.**
+**Context.** *What forced a choice now, in a few sentences a reader can check.*
+
+**Options.** *Every real candidate. One real option is stated as one, with why there is no second.*
+
+| option | pros | cons |
+|---|---|---|
+| | | |
 
 **Decision.** Decided YYYY-MM-DD.
 

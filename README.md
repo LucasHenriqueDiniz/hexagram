@@ -60,6 +60,13 @@ the version it started with.
 
 **A hook** that refuses a commit carrying AI attribution, for commits made through Claude Code.
 
+**A hook for worktree sessions.** A linked git worktree holds only what git tracks, so a repo that
+ignores `docs/`, or has a pitch not yet committed, starts every worktree session without its pitch,
+plans or research. At session start in a linked worktree, `hooks/worktree-docs.sh` names the main
+checkout's `docs/` path and how many docs per folder exist only there. It prints nothing anywhere
+else. Measured on the author's machine: 102 of 144 worktrees lacked docs that existed only in the main
+checkout. Turn it off with `HEXAGRAM_NO_WORKTREE_DOCS=1`.
+
 **A template** that `/hexagram:init-project` writes. ⚠️ It includes a `.mcp.json` declaring
 [`@bitbonsai/mcpvault`](https://github.com/bitbonsai/mcpvault), a third-party MIT package fetched from
 npm on first use to expose `docs/` as an Obsidian vault. Pin or remove it if you would rather not.
@@ -92,6 +99,6 @@ git one fires no matter who commits. Only the second is enforcement.
 .claude-plugin/plugin.json        manifest
 .claude-plugin/marketplace.json   so the repo is its own marketplace
 skills/<name>/SKILL.md
-hooks/hooks.json                  PreToolUse safety net
+hooks/hooks.json                  PreToolUse safety net, SessionStart self-update and worktree docs
 template/                         what /hexagram:init-project writes into a repo
 ```
