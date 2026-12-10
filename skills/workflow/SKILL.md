@@ -115,11 +115,12 @@ agent can be told what to do next over MCP. It is optional and the loop does not
 Follow the slices in order. Tests alongside the code, never as a follow-up.
 
 **One green per session.** Every session ends with at least one binary thing that works: a passing test,
-a bench number, an endpoint that answers. Then one line in `docs/DEVLOG.md` and a mark in
-`docs/PROGRESS.md`.
+a bench number, an endpoint that answers. The slice's `status:` records where the plan stands and the
+commit records what went green, so no separate progress file is required. A `docs/DEVLOG.md` is
+optional: keep one only if you read it back.
 
 **A new idea that does not fit the current slice goes to `docs/IDEAS.md`.** That is the whole
-anti-scope-creep mechanism and it costs one line.
+anti-scope-creep mechanism and it costs one line. The template ships the file with its format.
 
 ## 6. Postmortem
 

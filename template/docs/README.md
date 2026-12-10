@@ -13,9 +13,8 @@ resolve in Obsidian and through the `obsidian` MCP server declared in `.mcp.json
 | `roadmap/` | what is done and what is next |
 | `product/` | per-feature product docs |
 
-Plus three files at the root of this folder once work starts: `DEVLOG.md` (one line per session, only when something
-went green), `PROGRESS.md` (the state), and `IDEAS.md` (parked, so they stop leaking into the current
-slice).
+Plus `IDEAS.md` at the root of this folder: ideas parked so they stop leaking into the current slice.
+Where a plan stands lives in its slices' `status:`, not in a separate progress file.
 
 ## Conventions
 
