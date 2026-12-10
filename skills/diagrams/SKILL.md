@@ -193,6 +193,36 @@ triggers a full regeneration, which destroys the byte-identical guarantee above.
 Excalidraw assign valid ones.** Emit shapes before the arrows that bind them; that ordering is what
 actually matters.
 
+## Icons: the vault's libraries, stamped by `icons.py`
+
+The vault carries Excalidraw libraries in **`Excalidraw/Libraries/*.excalidrawlib`**, the only folder
+the plugin reads. A library dropped anywhere else, the vault root included, simply never appears in
+the panel. Those items are real shapes — line, rectangle, ellipse — so they arrive in Excalidraw's own
+stroke and stay editable and recolourable, unlike a pasted image.
+
+**Never read a `.excalidrawlib` into context.** The AWS one alone is 2.2 MB. `icons.py`, beside
+this file, exists so you never have to. It reads every library in `~/Vault/Excalidraw/Libraries`;
+point it elsewhere with `--lib <file>` or `EXCALIDRAW_LIB_DIR`:
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/diagrams/icons.py" list lambda   # filtered; no filter lists everything
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/diagrams/icons.py" stamp Lambda --x 320 --y 180 --scale 0.8
+```
+
+`stamp` prints a JSON array ready to splice into the scene's `elements`. It already obeys the rules
+above: fresh `id`, `seed` and `versionNonce`; `groupIds` remapped consistently so the icon stays one
+group; `boundElements` and `containerId` re-pointed inside the item; **no `index`**, because
+Excalidraw assigns valid order keys and a hand-rolled sequence dies at the tenth element; and shapes
+before arrows, which is what actually decides z-order.
+
+**Run `list` rather than trusting a remembered name.** The set changes whenever a library is added,
+and a name carried from an older diagram is the cheapest way to stamp the wrong service.
+
+**An icon is not a C4 label.** A Lambda glyph says what the thing runs on, not what it is or what it
+does. The section below still applies in full, and the element still carries its name, its technology
+and its one-line responsibility. A diagram whose boxes are recognisable only to someone who already
+knows the system has been decorated, not documented.
+
 ## C4: what every element and every line must carry
 
 Quoted, because these are the rules and not suggestions. They apply to a hand-drawn
