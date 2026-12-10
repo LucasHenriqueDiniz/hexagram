@@ -123,7 +123,7 @@ Keep this mapping in one place per adapter (middleware or shared helper), not sc
 ## Random IDs and tokens
 
 - **IDs** (non-cryptographic): use `uuid::Uuid::new_v4()` / `crypto.randomUUID()` / `uuid.uuid4()`.
-  ⚠️ **Not inside a deterministic core.** There an id is *derived* — `hash(seed, key)` — because a drawn
+  **Not inside a deterministic core.** There an id is *derived* — `hash(seed, key)` — because a drawn
   one cannot be replayed. See the `architecture` skill; its CI check greps `uuid4` out of `domain/`
 - **Security tokens:** use a CSPRNG — `getrandom`, `crypto.getRandomValues()`, `secrets.token_urlsafe()`. Never `Math.random()` / `random.random()` (Mersenne Twister). Rust's `rand::random()` *is* CSPRNG-backed, but say so at the call site with `OsRng` or `getrandom` so the guarantee is visible
 
@@ -133,7 +133,7 @@ Before merging, clean up:
 
 - Handler / endpoint / route with no caller or wiring (orphaned `pub async fn foo_handler(...)` with no route registration)
 - Port traits with no implementation or no use case calling them
-- An in-memory or canned adapter that no composition root wires and no test injects. ⚠️ Liveness is
+- An in-memory or canned adapter that no composition root wires and no test injects. Liveness is
   about callers, not about tests: a fake is a production adapter (see the `architecture` skill), so
   "no test uses it" is not the question
 - DTO files that just re-export domain types

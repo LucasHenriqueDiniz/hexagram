@@ -70,7 +70,7 @@ plan message. A tag is something you filter by after having already clicked. And
 globally unique on some providers, so without the environment in the name staging and production do not
 coexist even in theory.
 
-⚠️ **Some providers have no tags at all.** There the name is the only metadata that reaches the
+**Some providers have no tags at all.** There the name is the only metadata that reaches the
 dashboard and the invoice. Either the environment is in the name or it does not exist.
 
 **Why the owner prefix:** accounts get shared. In a list of workers or buckets, the prefix is what

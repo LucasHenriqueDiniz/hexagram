@@ -41,7 +41,7 @@ and ends in a verdict.
 disprove it: what it costs, what "done" looks like, and what each answer changes. A probe result without
 an independent oracle is an opinion: something other than the thing under test has to say whether the answer is right — a reference implementation, a checksum, the vendor's own tool.
 
-⚠️ **A research note is not deleted when the decision changes.** It becomes the record of why the
+**A research note is not deleted when the decision changes.** It becomes the record of why the
 decision used to be different.
 
 Long-lived understanding that outlives this project goes in `docs/research/study/` instead. The test:
@@ -70,19 +70,14 @@ already there.
 **Draft blind.** When an agent or a colleague will propose options, write your own recommendation
 before reading theirs. Read first, and the option you were handed becomes the one you argue around.
 
-⚠️ **One real option is stated, not padded.** "Options with cons" invites a straw man written to lose.
+**One real option is stated, not padded.** "Options with cons" invites a straw man written to lose.
 When the context leaves one candidate, write it with its cons and say why there is no second: an
 invented alternative is worse than none, because it looks like a choice was made.
-
-For a decision that is expensive to reverse (a data shape, a public contract, infrastructure), a panel
-earns its cost: two proposers in parallel, one arguing for the laziest design and one for the most
-robust, your blind draft beside them, and a judge applying the rule above. It costs three agent runs,
-so it is opt-in, never the default.
 
 If a proposal needs an audience — a client, a team that has to approve it — write that document for
 that audience. Do not pretend it is the record; the record is here.
 
-⚠️ **A superseded decision stays, marked.** A changed decision is a new entry that supersedes the old
+**A superseded decision stays, marked.** A changed decision is a new entry that supersedes the old
 one, and the old one is marked `Superseded by D7`, never edited into agreement. Knowing why an
 alternative lost is worth as much as knowing why the winner won, and it stops the same argument
 reopening in three months.
@@ -140,7 +135,7 @@ Shape that earns its keep:
 - **what changed so it cannot recur** — ideally a table of "was a manual step → is now a line of code"
 - what is still open, and why
 
-⚠️ **A measurement that is not instrumented is an opinion**, and concluding from absence is not
+**A measurement that is not instrumented is an opinion**, and concluding from absence is not
 concluding. "No errors and memory free" rules memory out. It does not rule anything in.
 
 ## Worktrees and side sessions

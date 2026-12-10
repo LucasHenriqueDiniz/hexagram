@@ -10,11 +10,8 @@ Run the format, lint and type checks for whatever this project actually is. Lint
 otherwise everything — an empty `$ARGUMENTS` is the normal case when this fires on its own, and it
 means the whole project.
 
-⚠️ **This skill detects the stack. It is never filled in per project.** The version that shipped in the
-old template opened with `## TODO: fill in with project-specific commands once stack is chosen`, and an
-audit found it still saying exactly that in every project that had it, including a production service
-with 32k lines and no linter at all. A placeholder that has to be filled in is a placeholder that never
-gets filled in.
+**This skill detects the stack. It is never filled in per project.** A placeholder that has to be
+filled in is a placeholder that never gets filled in.
 
 ## 1. Detect, do not assume
 
@@ -38,10 +35,10 @@ Then match on what is there. A project can be more than one of these:
 **Read the project's own scripts before inventing a command.** `package.json` naming its check
 `typecheck` and you running `tsc --noEmit` instead is how the two drift.
 
-⚠️ **`gofmt -l`, not `go fmt`.** The second rewrites files; the first lists what would change. A check
+**`gofmt -l`, not `go fmt`.** The second rewrites files; the first lists what would change. A check
 must not modify the tree.
 
-⚠️ **A tool that is not installed is not a pass.** Report it as missing. `command -v` each one first and
+**A tool that is not installed is not a pass.** Report it as missing. `command -v` each one first and
 say which checks did not run.
 
 ## 2. Never let a warning be free
@@ -65,7 +62,7 @@ These are house rules, so no linter ships them. They are cheap greps and belong 
 ! grep -rqnE 'uuid4|random\.|datetime\.(now|utcnow)|time\.time' src/domain/
 ```
 
-⚠️ **Wrap each in `! grep -q`.** A bare `grep` exits 1 when it finds nothing, so a CI step running it
+**Wrap each in `! grep -q`.** A bare `grep` exits 1 when it finds nothing, so a CI step running it
 raw **fails when clean and passes when dirty** — the exact inversion, and it looks like it is working.
 
 ## 4. Report

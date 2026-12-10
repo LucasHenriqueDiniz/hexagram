@@ -112,7 +112,7 @@ docs/                       the vault: architecture, research, plans, postmortem
 `{{PROJECT_NAME}}` is the only placeholder, in exactly two files: `CLAUDE.md` and
 `docs/architecture/ARCHITECTURE.md`. Both are markdown, so no escaping applies.
 
-⚠️ **Do not use `sed -i ''`.** That form is BSD-only; on GNU sed the empty string is consumed as the
+**Do not use `sed -i ''`.** That form is BSD-only; on GNU sed the empty string is consumed as the
 script and nothing is substituted, silently leaving `{{PROJECT_NAME}}` in the files. Write through a
 temp file instead, and do it in one block so the variables are still set:
 
@@ -129,7 +129,7 @@ done
 needs `$PROJECT_DIR` recomputes it. An empty `$PROJECT_DIR` would make step 3 copy the template into
 the filesystem root.
 
-⚠️ **There is no `{{PROJECT_DIR}}`, and reintroducing one is a regression.** Hooks read
+**There is no `{{PROJECT_DIR}}`, and reintroducing one is a regression.** Hooks read
 `$CLAUDE_PROJECT_DIR`; the statusline reads `.workspace.project_dir` from the JSON it already gets on
 stdin. Both survive the project being moved, renamed or cloned to another machine. A baked-in absolute
 path does not: it breaks the moment the repo is cloned, moved or renamed.

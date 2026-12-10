@@ -11,13 +11,13 @@ House style for **architecture diagrams**. Canonical notation: **C4** —
 ## Where a diagram lives
 
 **`docs/architecture/diagrams/*.excalidraw.md`, rendered by the Obsidian Excalidraw plugin**
-(zsviczian, one install per vault). ⚠️ A plain `*.excalidraw` opens in the plugin's *compatibility
+(zsviczian, one install per vault). A plain `*.excalidraw` opens in the plugin's *compatibility
 mode*, and the plugin fields below (`rawText`, `hasTextLink`) exist only in the markdown form. A
 generator that emits raw JSON should keep it as the auto-exported sibling, not the file of record. The vault is the product; a diagram that
 lives anywhere else is a diagram that goes stale in a tab. Embed it in a note with
 `![[diagram-name]]`.
 
-⚠️ **The `excalidraw` MCP is the wrong tool here, and it is worth knowing why before
+**The `excalidraw` MCP is the wrong tool here, and it is worth knowing why before
 reaching for it.** It is an OAuth connector that draws on **hosted excalidraw.com** —
 so what it produces is a diagram in the cloud, not a file the vault can render. It
 also exposes only `authenticate` / `complete_authentication` until somebody completes
@@ -42,7 +42,7 @@ generator and accepting that hand edits stop; demoting a generated one means del
 the generator and saying so in the note. Both are cheap. What is expensive is
 discovering the question after losing an afternoon of nudging boxes.
 
-⚠️ **If you find yourself wanting both** — generated content, hand-tuned positions —
+**If you find yourself wanting both** — generated content, hand-tuned positions —
 the answer is to split them: the generator owns boxes, labels and arrows, and reads
 coordinates from a small checked-in layout file a human edits. Worth building **only
 once you have wanted it twice**; until then the fork above is enough.
@@ -103,7 +103,7 @@ def anchor(el, side, t=0.5, gap=8):
     }[side]
 ```
 
-⚠️ **Those are scene coordinates, and an arrow's `points` are element-local with `points[0] == [0, 0]`.**
+**Those are scene coordinates, and an arrow's `points` are element-local with `points[0] == [0, 0]`.**
 Excalidraw normalises on load when they are not, silently rewriting the arrow's `x`, `y`, `width` and
 `height`: the same class of silent geometry bug this section exists to prevent. Subtract the first
 anchor from every point and let that anchor *be* the arrow origin:
@@ -115,7 +115,7 @@ arrow["x"], arrow["y"] = ax, ay
 arrow["points"] = [[0, 0], [bx - ax, by - ay]]     # elbow corners go in between
 ```
 
-⚠️ **Do not assume the binding's `gap` and your drawn offset are coupled.** Excalidraw renders stored
+**Do not assume the binding's `gap` and your drawn offset are coupled.** Excalidraw renders stored
 `points` verbatim, and which binding fields a build actually reads has changed between versions. Mirror
 the field set and the values of a file already in your vault, rendered by the plugin build you have,
 rather than trusting any published schema.
@@ -139,7 +139,7 @@ rather than trusting any published schema.
 `fixedPoint` is a **local ratio, not a scene coordinate**: `[0, 0]` is top-left,
 `[1, 1]` bottom-right, so `[1, 0.5]` is the middle of the right edge.
 
-⚠️ **Assert the path is orthogonal.** An elbow arrow with a diagonal segment is not an
+**Assert the path is orthogonal.** An elbow arrow with a diagonal segment is not an
 elbow arrow, and Excalidraw will not correct it. Every consecutive pair of points must
 differ on exactly one axis.
 
@@ -170,7 +170,7 @@ against ~130px of width — so when space is tight, stack.
 
 ## Text is bound, in both directions
 
-⚠️ **`label` does not exist in raw Excalidraw JSON.** A labelled shape is *two*
+**`label` does not exist in raw Excalidraw JSON.** A labelled shape is *two*
 elements that point at each other:
 
 | the shape | the text |
@@ -212,7 +212,7 @@ diagram exactly as much as to a generated one — only the enforcement differs.
 a feed points **at** the feed, even when the bytes travel the other way and even when
 it means drawing right-to-left.
 
-⚠️ **Two genuine relationships between the same pair need two lines**, because a
+**Two genuine relationships between the same pair need two lines**, because a
 bidirectional line is forbidden. Separate them with different `fixedPoint` ratios
 (`0.26` and `0.74`) or their labels land on top of each other.
 
@@ -257,7 +257,7 @@ python3 tools/render-"$name".py
 qlmanage -t -s 2400 -o "$outdir" preview.svg
 ```
 
-⚠️ A preview that draws arrows centre-to-centre will *hide* this class of bug — the
+A preview that draws arrows centre-to-centre will *hide* this class of bug — the
 preview must use the same `points` Excalidraw will.
 
 ## A note on other engines

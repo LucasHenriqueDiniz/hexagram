@@ -53,7 +53,7 @@ Creates `.kanban.json` and seeds TODO / Doing / Complete, with the card prefix s
 Cards are created in the column whose `default_status` matches, so the first sync already looks like a
 board rather than one long TODO list.
 
-⚠️ **Add `.kanban.json` to `.gitignore`.** It is derived, so losing it costs one command — and a
+**Add `.kanban.json` to `.gitignore`.** It is derived, so losing it costs one command — and a
 tracked JSON board is a merge conflict waiting to happen. `/hexagram:init-project` writes this line
 already.
 
@@ -67,7 +67,7 @@ Reports `N created, N updated, N moved, N written`.
 
 ### Only from the main checkout
 
-⚠️ **The sync refuses to run in a linked git worktree**, `--init` included, exits 3 and changes no
+**The sync refuses to run in a linked git worktree**, `--init` included, exits 3 and changes no
 file. It prints the main checkout's path: merge the branch, then sync from there.
 
 `.kanban.json` is gitignored, so each checkout has its own board and a linked worktree has none. The
@@ -126,17 +126,17 @@ date, on stderr, without failing:
 unverified: docs/plans/api/slice-03-health.md: done without a verified: record
 ```
 
-⚠️ **It is a record, not a runner.** The sync never executes it: half of the `Done when` lines measured
+**It is a record, not a runner.** The sync never executes it: half of the `Done when` lines measured
 across 370 slices are prose or device checks, and running shell out of markdown would make every
 document an attack surface. It cannot tell a record that was run from one that was typed. Its value is
 the habit it asks for and the flag that shows when the habit slipped.
 
 ## An epic is a label, not a card
 
-⚠️ **A pitch used to become a card**, carrying `status: active` into Doing, and everything awkward
-about the board came from there: a WIP limit could not be set because the epic held the only slot, the
-renderer needed an `EPIC` badge meaning *"do not read this as work in progress"*, and a repo's
-Definition of Workflow had to write down that the epic does not count. Three patches for one mistake.
+**A pitch on the board would be a card in Doing.** It carries `status: active`, so it takes the only
+WIP slot; the renderer would need an `EPIC` badge meaning *"do not read this as work in progress"*,
+and each repo's Definition of Workflow a line saying the epic does not count. Three patches for one
+mistake.
 
 An epic is not work. It is a grouping, it already lives in a file, and it stays there. Its slices name
 it in their own titles:
@@ -168,7 +168,7 @@ slices is on the board as itself *and* as its eight children, and the duplicate 
 policy fixes. `no`, `skip` and `off` read the same way; anything unrecognised **keeps** the card, so a
 typo cannot make work vanish silently.
 
-⚠️ **It stops a card being created; it does not delete one.** Adding `board: false` to a document that
+**It stops a card being created; it does not delete one.** Adding `board: false` to a document that
 already synced leaves its card behind, and the run then reports it as an orphan — removing it is a
 deliberate `kanban card delete`.
 
@@ -181,7 +181,7 @@ claude mcp add kanban -- kanban-mcp "$PWD/.kanban.json"
 47 tools, roughly 8k tokens of schema. Read the board, move a card, then run the sync so the markdown
 catches up and the move shows up in `git diff`.
 
-⚠️ **Finding the next thing to do takes two calls.** `tool_list_cards` returns title, status and
+**Finding the next thing to do takes two calls.** `tool_list_cards` returns title, status and
 priority but **not** the description, so the `Done when` is not in the list. Filter that list to
 `Todo`, then `tool_get_card` the one you want — the description carries the file path and the command
 that proves the slice finished.
@@ -228,7 +228,7 @@ docs/plans/api/slice-2-rate.md
 Done when: 429 after N requests
 ```
 
-⚠️ **It only draws.** Moving a card stays a `status:` edit plus a sync, so a move lands in
+**It only draws.** Moving a card stays a `status:` edit plus a sync, so a move lands in
 `git diff` — a renderer that could also write would quietly become the second source of truth this
 skill exists to avoid. A test asserts it never calls a writing subcommand.
 
@@ -245,14 +245,13 @@ it is four unresolved contexts.
 
 `--init` sets `--wip-limit 1` on Doing. One, because the audience is one person.
 
-⚠️ **This was set, reverted, and only works because epics left the board.** While a pitch became a
-card it sat in Doing, `kanban` counts cards rather than kinds, and the epic held the only slot — so
-every task that wanted Doing was rejected at creation. The fix was never a bigger number; it was that
-an epic is not work. With only tasks on the board, the cap means what it says.
+**The limit works only because epics are not cards.** `kanban` counts cards rather than kinds, so an
+epic in Doing would hold the only slot and every task that wanted Doing would be rejected at creation.
+A bigger number does not fix that; keeping epics off the board does. With only tasks on the board,
+the cap means what it says.
 
-Exceeding it is a real refusal, and the sync now says so instead of printing the tail of a card
-description. The limit is set at init and never by the sync, so one you change later is never quietly
-overwritten:
+Exceeding it is a real refusal, and the sync reports it as one. The limit is set at init and never by
+the sync, so one you change later is never quietly overwritten:
 
 ```bash
 kanban .kanban.json column update "$COLUMN_ID" --clear-wip-limit
@@ -266,7 +265,7 @@ it *"artificially allows you to raise your WIP limits and thus defeats the entir
 them"*. The practice instead is to leave the item where it is and mark it, keeping the blockage
 visible inside the stage it happened in.
 
-So a blocked card stays put and reports `Blocked` in its status. ⚠️ **On a board read by columns it
+So a blocked card stays put and reports `Blocked` in its status. **On a board read by columns it
 therefore looks like whatever column it sits in**, and a card blocked before it was ever started is
 indistinguishable from one not yet picked up. Record the reason where a reader will find it — the
 document, or the repo's log — because the board will not carry it.
