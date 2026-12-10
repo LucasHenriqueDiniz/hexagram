@@ -92,7 +92,8 @@ migrations and data writes especially. Any data shape or volume the code will no
 Tooling or docs only: `Not applicable — <reason>`.
 
 ## Success Criteria
-- [ ] ...
+- [ ] SC-1: ...
+- [ ] SC-2: ...
 ````
 
 ## How to fill it
@@ -108,7 +109,11 @@ Tooling or docs only: `Not applicable — <reason>`.
 5. **Exposure & Rollback is answered before the pitch is agreed**, even when the answer is
    `Not applicable — <reason>`. "Can we undo this?" asked after a one-way migration has run is not a
    question any more.
-6. Link related notes with `[[wiki-links]]`, shortest form, no `.md`.
-7. Report the path you wrote, and say what is still a template so the author knows what to fill.
+6. **Each success criterion gets an id, `SC-n`, and the id never changes.** A slice names the criteria
+   it serves with `satisfies:`, and `coverage.py` in the `workflow` skill reports any criterion no
+   slice claims. Observable criteria only: "fast" is not one, "p95 under 200 ms on the staging bench"
+   is. A pitch small enough not to need the check can drop the ids, and the check then skips it.
+7. Link related notes with `[[wiki-links]]`, shortest form, no `.md`.
+8. Report the path you wrote, and say what is still a template so the author knows what to fill.
 
 **Get agreement on the pitch before moving on.** It is a proposal, not a record.

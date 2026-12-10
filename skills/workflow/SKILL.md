@@ -95,6 +95,18 @@ small enough to ship, each ending in a command whose output is the pass or fail.
 
 Get agreement on the plan before writing production code.
 
+**Check that the plan covers the pitch.** When the pitch numbers its success criteria `SC-n`, each slice
+names the ones it delivers in its frontmatter, `satisfies: SC-1, SC-3`, and this reports a criterion
+no slice claims, a claim the pitch does not have, and any line it cannot read:
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/workflow/coverage.py" docs
+```
+
+Exit 1 on any finding. A pitch without ids is skipped and prints nothing, so a three-slice plan pays
+nothing for it. On a real 13-slice plan, retrofitted with ids, it found the criterion every slice
+assumed and none owned: "the suite stays green throughout".
+
 The `board` skill projects these slices onto a kanban board and syncs `status:` back, so an
 agent can be told what to do next over MCP. It is optional and the loop does not depend on it.
 

@@ -24,12 +24,17 @@ Renumbering to keep it tidy destroys the record of what actually happened.
 ---
 status: todo         # todo | doing | blocked | done
 kanban: <uuid>       # written by the `board` skill; do not edit
+satisfies: SC-1, SC-3  # the pitch's success criteria this slice delivers
 ---
 ```
 
-**Both keys are optional.** A slice with no frontmatter at all reads as `todo`, and gains the block the
+**Every key is optional.** A slice with no frontmatter at all reads as `todo`, and gains the block the
 first time something writes to it — so slices written before this existed need no migration. A repo
 that does not use the `board` skill never sees `kanban:` at all.
+
+`satisfies:` joins a slice to the `SC-n` ids in its pitch, matched by the plan's directory name. When
+the pitch uses ids, the `workflow` skill's coverage check reports any criterion no slice claims and any
+claim the pitch does not have. A slice that only prepares the ground can claim nothing.
 
 ## What a slice says
 
