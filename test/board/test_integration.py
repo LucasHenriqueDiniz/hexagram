@@ -121,6 +121,42 @@ class VerifiedTest(IntegrationCase):
         self.assertEqual([(moved, "done without a verified: record")], r.unverified)
 
 
+class BoardMoveTest(IntegrationCase):
+    def column_of(self, card):
+        out = subprocess.check_output(["kanban", self.board, "column", "list", "--board", "Work"])
+        names = {c["id"]: c["name"] for c in json.loads(out.decode("utf-8"))["data"]["items"]}
+        return names[card["column_id"]]
+
+    def test_a_card_moved_on_the_board_settles_in_one_sync(self):
+        # ⚠️ The column used to be placed by the file's OLD status, so this sync
+        # wrote `done` into the file and then moved the card back to TODO -- and
+        # a move rewrites the status, so the board said `todo` until the next
+        # sync moved it forward again. One cycle of flapping on every board move.
+        self.write(("plans", "alpha", "slice-01-a.md"), "---\nstatus: todo\n---\n\n# Slice 01\n")
+        moved = self.write(("plans", "alpha", "slice-02-b.md"), "---\nstatus: todo\n---\n\n# Slice 02\n")
+        Board.init(self.board, "Work", "HEX")
+        Board.sync(self.docs, self.board, "Work")
+        with open(moved, encoding="utf-8") as fh:
+            uuid = Board.Frontmatter.parse(fh.read())[0]["kanban"]
+        os.utime(moved, (0, 0))  # the board's move must be the newer evidence
+        subprocess.check_call(["kanban", self.board, "card", "update", uuid, "--status", "done"],
+                              stdout=subprocess.DEVNULL)
+
+        r = Board.sync(self.docs, self.board, "Work")
+
+        card = next(c for c in cards(self.board, "Work") if c["id"] == uuid)
+        with open(moved, encoding="utf-8") as fh:
+            self.assertEqual("done", Board.Frontmatter.parse(fh.read())[0]["status"])
+        self.assertEqual("Complete", self.column_of(card), "the card was sent back to its old column")
+        self.assertEqual("done", Board.canonical_status(card["status"]))
+        self.assertEqual((1, 0), (r.written, r.moved))
+
+        again = Board.sync(self.docs, self.board, "Work")
+        self.assertEqual((0, 0, 0, 0),
+                         (again.created, again.updated, again.moved, again.written),
+                         "the sync after a board move must change nothing")
+
+
 class RebuildTest(IntegrationCase):
     def test_deleting_the_board_and_re_syncing_reproduces_it_with_statuses(self):
         self.write(("pitches", "alpha.md"), "---\nstatus: active\n---\n\n# Alpha\n")

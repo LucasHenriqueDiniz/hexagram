@@ -429,28 +429,41 @@ def reconcile(docs, cards, columns=None):
         if card.get("title") != d.title:
             ops.append(Op("retitle", uuid=d.uuid, path=d.path, doc=d))
 
+        # ⚠️ DECIDE THE STATUS FIRST, THEN PLACE THE COLUMN BY IT. The column
+        # used to be computed from the file's status before this comparison, so
+        # a card moved on the board got a write_file AND a move back to the
+        # file's OLD column -- and `card move` rewrites the status to the target
+        # column's default_status, so the move undid the very change being
+        # written back. Measured on 0.9.0: one sync left the file at `done` and
+        # the card in TODO, the next reported `1 updated, 1 moved` to put it
+        # back. The column has to follow the status this pass ends with.
         want = STATUS_TO_KANBAN.get(d.status, "todo")
+        status_op = None
+        if not same_status(card.get("status"), want):
+            # The tie goes to the file, deliberately: markdown is the source of
+            # truth, so where the evidence is ambiguous the tool yields. A
+            # write_file op also changes the mtime, which stops the next run
+            # flapping back.
+            if d.mtime is not None and _card_time(card) > d.mtime:
+                want = canonical_status(card.get("status"))
+                status_op = Op("write_file", uuid=d.uuid, path=d.path, doc=d,
+                               status=KANBAN_TO_STATUS.get(want, "todo"))
+            else:
+                status_op = Op("set_status", uuid=d.uuid, status=d.status,
+                               path=d.path, doc=d)
 
-        # Status and column are separate in kanban: setting one does not place
-        # the other, and a board where every card sits in TODO is not a board.
-        # The column follows the status, because the markdown owns the status.
+        # Status and column are separate fields in kanban, and a board where
+        # every card sits in TODO is not a board. The move goes before the
+        # status op because a move also rewrites the status, and the status op
+        # must be the last word.
         home = next((c for c in columns if str(c.get("default_status")) == want), None)
         here = next((c for c in columns if c["id"] == card.get("column_id")), None)
         if home and here and here.get("default_status") is not None \
                 and here["id"] != home["id"]:
             ops.append(Op("move", uuid=d.uuid, column_id=home["id"], path=d.path))
 
-        if same_status(card.get("status"), want):
-            continue
-
-        # The tie goes to the file, deliberately: markdown is the source of
-        # truth, so where the evidence is ambiguous the tool yields. A write_file
-        # op also changes the mtime, which stops the next run flapping back.
-        if d.mtime is not None and _card_time(card) > d.mtime:
-            ops.append(Op("write_file", uuid=d.uuid, path=d.path, doc=d,
-                          status=KANBAN_TO_STATUS.get(canonical_status(card.get("status")), "todo")))
-        else:
-            ops.append(Op("set_status", uuid=d.uuid, status=d.status, path=d.path, doc=d))
+        if status_op:
+            ops.append(status_op)
 
     # Card relations are gone with the epic card that was their only parent. An
     # epic groups by naming itself in its slices' titles, which needs no edge.
