@@ -65,6 +65,21 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/board/sync.py" docs .kanban.json Work
 
 Reports `N created, N updated, N moved, N written`.
 
+### Only from the main checkout
+
+⚠️ **The sync refuses to run in a linked git worktree**, `--init` included, exits 3 and changes no
+file. It prints the main checkout's path: merge the branch, then sync from there.
+
+`.kanban.json` is gitignored, so each checkout has its own board and a linked worktree has none. The
+`kanban:` uuid, though, lives in tracked markdown. `--init` in a worktree built a second board, wrote
+its uuids into the slices, and the merge carried them home to a board that had never seen them:
+**measured, 2 slices became 4 cards, 2 of them orphans, and every uuid changed twice.** Pointing the
+worktree at main's board is worse, because `status:` travels back from the board and would land in
+main's markdown before the branch is merged.
+
+The cost is that a worktree has no live board: a `status:` edit made there reaches the board at the
+first sync after the merge. `show.py` only reads, so it still works anywhere a board file exists.
+
 ### What becomes a card
 
 | document | card |

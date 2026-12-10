@@ -522,6 +522,55 @@ def _pass(docs_root, board_file, board_name):
     return report
 
 
+def _git(cwd, *args):
+    """-> stdout stripped, or None when git is absent or the call fails."""
+    try:
+        proc = subprocess.run(["git"] + list(args), cwd=cwd,
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+    if proc.returncode != 0:
+        return None
+    return proc.stdout.decode("utf-8", "replace").strip()
+
+
+def linked_worktree(path):
+    """-> (worktree, main_checkout) when ``path`` sits in a linked git worktree,
+    else None.
+
+    ⚠️ THE BOARD BELONGS TO ONE CHECKOUT, AND THE UUIDS DO NOT. `.kanban.json`
+    is gitignored, so each checkout has its own -- and a linked worktree has
+    none. The `kanban:` uuid, though, lives in tracked markdown. `--init` in a
+    worktree therefore builds a second board, writes its uuids into the slices,
+    and the merge carries them home, where the main board has never heard of
+    them: measured, 2 slices became 4 cards (2 orphans) and every uuid changed
+    twice. Sharing main's board is worse, because `status:` travels back from
+    the board and would land in main's markdown before the branch is merged.
+    So the sync refuses here, and runs from the main checkout after merge.
+
+    A linked worktree is the one place `--git-dir` and `--git-common-dir`
+    differ. Both are resolved to absolute paths before comparing, because git
+    prints them relative to the cwd in the main checkout and absolute in a
+    worktree. Not a git repo, or no git at all, is not a worktree.
+    """
+    where = path if os.path.isdir(path) else os.getcwd()
+    git_dir = _git(where, "rev-parse", "--git-dir")
+    common = _git(where, "rev-parse", "--git-common-dir")
+    if not git_dir or not common:
+        return None
+    git_dir = os.path.realpath(os.path.join(where, git_dir))
+    common = os.path.realpath(os.path.join(where, common))
+    if git_dir == common:
+        return None
+
+    worktree = _git(where, "rev-parse", "--show-toplevel") or where
+    # The first entry of `worktree list` is always the main checkout.
+    listing = _git(where, "worktree", "list", "--porcelain") or ""
+    first = next((line[len("worktree "):] for line in listing.splitlines()
+                  if line.startswith("worktree ")), None)
+    return worktree, first or os.path.dirname(common)
+
+
 def main(argv):
     args = [a for a in argv if a != "--init"]
     do_init = "--init" in argv
@@ -535,6 +584,17 @@ def main(argv):
     if do_init and not prefix:
         sys.stderr.write("--init needs a prefix\n")
         return 2
+
+    # Before anything reads or writes: a refusal must leave every file alone.
+    linked = linked_worktree(docs_root)
+    if linked:
+        sys.stderr.write(
+            "Refusing to sync from a linked worktree ({}).\n"
+            "The board lives in the main checkout and the kanban: uuids land in "
+            "tracked markdown, so a board built here turns into duplicate cards "
+            "after the merge. Nothing was read or written.\n"
+            "Merge this branch, then sync from: {}\n".format(*linked))
+        return 3
 
     try:
         if do_init:
