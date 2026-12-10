@@ -109,6 +109,9 @@ agent can be told what to do next over MCP. It is optional and the loop does not
 
 Follow the slices in order. Tests alongside the code, never as a follow-up.
 
+**A slice that changes what a screen looks like starts with its mockups**, in the app's palette and
+gated, before its code. The `ui` skill has the step, for the web and for React Native apps.
+
 **A slice closes on its `Done when`, run, not read.** Run the command, then record it in the slice's
 frontmatter: `verified: <date> <commit> <what ran>: <the number>`. Once a repo uses the key, the
 `board` sync flags every done slice without one.
