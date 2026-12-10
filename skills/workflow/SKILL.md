@@ -50,15 +50,42 @@ year from now on a different project it is study.
 
 ## 3. Decision — what was chosen, and what that closes off
 
-Add an entry to the `## Decisions` section of `docs/architecture/ARCHITECTURE.md`: context, decision,
-what it rules out. Dated, and **inserted at the top** — newest first, so the section reads in reverse
-chronological order.
+Add an entry to the `## Decisions` section of `docs/architecture/ARCHITECTURE.md`. Dated, and
+**inserted at the top** — newest first, so the section reads in reverse chronological order.
+
+| field | |
+|---|---|
+| **Context** | the recap: what forced a choice now, in a few sentences a reader can check |
+| **Options** | every real candidate, each with its pros **and** its cons. An option with no cons was not thought through |
+| **Decision** | which one, and `Decided YYYY-MM-DD.` |
+| **Rules out** | what this closes off |
+
+**One pinned rule picks the winner: the least new structure that survives the most robust option's
+failure modes.** List the failure modes the most defensive candidate guards against, drop the ones no
+real caller or success criterion can reach, and of what survives take the candidate that adds the
+fewest new tables, columns, services, commands, flags and abstractions. A new structure needs a
+reachable failure mode or a criterion that the closest existing one cannot meet. A tie goes to what is
+already there.
+
+**Draft blind.** When an agent or a colleague will propose options, write your own recommendation
+before reading theirs. Read first, and the option you were handed becomes the one you argue around.
+
+⚠️ **One real option is stated, not padded.** "Options with cons" invites a straw man written to lose.
+When the context leaves one candidate, write it with its cons and say why there is no second: an
+invented alternative is worse than none, because it looks like a choice was made.
+
+For a decision that is expensive to reverse (a data shape, a public contract, infrastructure), a panel
+earns its cost: two proposers in parallel, one arguing for the laziest design and one for the most
+robust, your blind draft beside them, and a judge applying the rule above. It costs three agent runs,
+so it is opt-in, never the default.
 
 If a proposal needs an audience — a client, a team that has to approve it — write that document for
 that audience. Do not pretend it is the record; the record is here.
 
-⚠️ **A superseded decision stays, marked.** Knowing why an alternative lost is worth as much as knowing
-why the winner won, and it stops the same argument reopening in three months.
+⚠️ **A superseded decision stays, marked.** A changed decision is a new entry that supersedes the old
+one, and the old one is marked `Superseded by D7`, never edited into agreement. Knowing why an
+alternative lost is worth as much as knowing why the winner won, and it stops the same argument
+reopening in three months.
 
 ## 4. Plan — in what order it gets built
 

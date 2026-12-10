@@ -4,7 +4,7 @@
 place to be wrong: arguing with a pitch costs a paragraph, arguing with a half-built feature costs the
 build.
 
-A pitch answers six things:
+A pitch answers seven things:
 
 | | |
 |---|---|
@@ -13,6 +13,7 @@ A pitch answers six things:
 | surface | the interfaces and APIs it touches |
 | scope | both halves. What is in, and what is explicitly out |
 | open questions | what has to be answered before this is buildable. These become the research notes |
+| exposure | who gets it first, behind what flag, and whether it can be undone |
 | done | how it gets tested, and what success looks like |
 
 **Scope is two lists or it is one wish.** The out-list is what stops the feature growing quietly

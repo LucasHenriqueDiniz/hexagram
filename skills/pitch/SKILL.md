@@ -85,6 +85,12 @@ renames are a `git mv` and some are a data migration).
 
 What proves it works, at which layer. See the `testing` skill.
 
+## Exposure & Rollback
+
+Flag and its default, or none. Who gets it first. Reversible: yes, no or partial, and how —
+migrations and data writes especially. Any data shape or volume the code will not handle.
+Tooling or docs only: `Not applicable — <reason>`.
+
 ## Success Criteria
 - [ ] ...
 ````
@@ -99,7 +105,10 @@ What proves it works, at which layer. See the `testing` skill.
    between the pitch and the plan, so push for it even when the author only offered the in-list.
 4. Every open question becomes a line under **Research Needed**, and those lines are what step 2 of
    the `workflow` loop consumes.
-5. Link related notes with `[[wiki-links]]`, shortest form, no `.md`.
-6. Report the path you wrote, and say what is still a template so the author knows what to fill.
+5. **Exposure & Rollback is answered before the pitch is agreed**, even when the answer is
+   `Not applicable — <reason>`. "Can we undo this?" asked after a one-way migration has run is not a
+   question any more.
+6. Link related notes with `[[wiki-links]]`, shortest form, no `.md`.
+7. Report the path you wrote, and say what is still a template so the author knows what to fill.
 
 **Get agreement on the pitch before moving on.** It is a proposal, not a record.
