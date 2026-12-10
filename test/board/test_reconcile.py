@@ -126,6 +126,19 @@ class ColumnPlacementTest(unittest.TestCase):
                               columns=self.COLUMNS)
         self.assertIsNone(self.move(ops))
 
+    def test_a_newer_card_is_not_sent_back_to_the_files_old_column(self):
+        # The board moved the card and it wins on time, so the file is written
+        # and the column stays where the board put it.
+        newer = dict(self.card("Done", "c-done"), title="T",
+                     updated_at="2026-01-01T00:00:00Z")
+        doc = Board.Doc(path="a.md", kind="pitch", title="T", status="todo",
+                        uuid="u1", body="", data={}, mtime=at(1000))
+
+        ops = Board.reconcile([doc], [newer], columns=self.COLUMNS)
+
+        self.assertEqual(["write_file"], [o.kind for o in ops])
+        self.assertEqual("done", ops[0].status)
+
     def test_no_matching_column_means_no_move(self):
         ops = Board.reconcile([self.doc("blocked")], [self.card("Blocked", "c-todo")],
                               columns=self.COLUMNS)
