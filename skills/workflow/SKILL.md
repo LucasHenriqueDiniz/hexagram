@@ -114,6 +114,10 @@ agent can be told what to do next over MCP. It is optional and the loop does not
 
 Follow the slices in order. Tests alongside the code, never as a follow-up.
 
+**A slice closes on its `Done when`, run, not read.** Run the command, then record it in the slice's
+frontmatter: `verified: <date> <commit> <what ran>: <the number>`. Once a repo uses the key, the
+`board` sync flags every done slice without one.
+
 **One green per session.** Every session ends with at least one binary thing that works: a passing test,
 a bench number, an endpoint that answers. The slice's `status:` records where the plan stands and the
 commit records what went green, so no separate progress file is required. A `docs/DEVLOG.md` is

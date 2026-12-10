@@ -25,6 +25,7 @@ Renumbering to keep it tidy destroys the record of what actually happened.
 status: todo         # todo | doing | blocked | done
 kanban: <uuid>       # written by the `board` skill; do not edit
 satisfies: SC-1, SC-3  # the pitch's success criteria this slice delivers
+verified: 2026-12-10 1401945 make test: 95 passed   # at close: date, commit, what ran, the number
 ---
 ```
 

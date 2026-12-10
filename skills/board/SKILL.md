@@ -109,8 +109,27 @@ markdown is the source of truth, so where the evidence is ambiguous the tool yie
 status: doing        # todo | doing | blocked | done. Absent reads as todo.
 kanban: 8cabb3d6-…   # the card uuid, written by the sync. Do not edit it.
 board: false         # optional. Keeps this document off the board entirely.
+verified: 2026-12-10 1401945 python3 test/run.py: 95 passed   # optional, written by hand at close
 ---
 ```
+
+### `verified:` — proof that "Done when" ran
+
+Written by hand when a slice closes: **the date, the commit, what ran, and the number it printed.** The
+card already carries the `Done when` line; nothing recorded whether it was ever run.
+
+It is **opt-in by use**. Until one slice in the repo carries `verified:`, the sync says nothing about
+it. From then on every run reports each `done` slice whose record is missing or does not start with a
+date, on stderr, without failing:
+
+```
+unverified: docs/plans/api/slice-03-health.md: done without a verified: record
+```
+
+⚠️ **It is a record, not a runner.** The sync never executes it: half of the `Done when` lines measured
+across 370 slices are prose or device checks, and running shell out of markdown would make every
+document an attack surface. It cannot tell a record that was run from one that was typed. Its value is
+the habit it asks for and the flag that shows when the habit slipped.
 
 ## An epic is a label, not a card
 
