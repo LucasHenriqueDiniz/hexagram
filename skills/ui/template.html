@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- data-profile: "app" frames each option as a phone, "web" as the app's content width. -->
+<html lang="en" data-profile="app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is being decided, round 1</title>
+<link rel="stylesheet" href="ui-tokens.css">
+<style>
+  /* The page around the options. Not the app, so system colours and never a token. */
+  [hidden] { display: none !important; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: Canvas; color: CanvasText; }
+  .page-head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 16px 24px;
+    border-bottom: 1px solid color-mix(in srgb, CanvasText 25%, Canvas); }
+  .page-head h1 { margin: 0; font-size: 18px; }
+  .tabs { display: flex; gap: 6px; }
+  .tabs button, .page-head select { font: inherit; min-height: 36px; padding: 0 14px; border-radius: 8px;
+    border: 1px solid CanvasText; background: Canvas; color: CanvasText; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: CanvasText; color: Canvas; }
+  .page-head label { margin-left: auto; }
+  [data-option] { display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; padding: 32px 24px; }
+  .aspects { max-width: 260px; margin: 0; }
+  .aspects h2 { margin: 0 0 8px; font-size: 15px; }
+  .aspects ul { margin: 0; padding-left: 18px; }
+
+  /* The frame: the viewport the option is judged at. */
+  [data-frame] { box-sizing: border-box; position: relative; overflow: hidden;
+    background: var(--app-bg); color: var(--app-ink); }
+  html[data-profile="app"] [data-frame] { display: flex; flex-direction: column; width: 390px; height: 844px;
+    border-radius: 48px; box-shadow: 0 0 0 10px #1c1c1e; font-family: system-ui, -apple-system, Roboto, sans-serif; }
+  html[data-profile="web"] [data-frame] { width: 1280px; min-height: 800px; /* the app's content width */
+    box-shadow: 0 0 0 1px color-mix(in srgb, CanvasText 25%, Canvas); }
+  /* Reserved for the system: the gate fails on a control inside either band. Sized for a
+     phone with a Dynamic Island; change them for the device you target. */
+  .status-bar { flex: none; height: 59px; }
+  .home-indicator { flex: none; height: 34px; display: grid; place-items: center; }
+  .home-indicator::after { content: ""; width: 134px; height: 5px; border-radius: 3px; background: currentColor; }
+  .screen { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; }
+
+  /* The app's tokens, under the names the options use. Edit the right-hand side only: each
+     var() must be a name in ui-tokens.css, and the gate fails on one that is not. */
+  [data-frame] {
+    --app-bg: var(--background);
+    --app-surface: var(--card);
+    --app-ink: var(--foreground);
+    --app-muted: var(--muted-foreground);
+    --app-line: var(--border);
+    --app-brand: var(--primary);
+    --app-on-brand: var(--primary-foreground);
+  }
+
+  /* The options. Replace everything from here down to the closing style tag. */
+  .bar { padding: 8px 20px 16px; }
+  .bar h2 { margin: 0; font-size: 28px; line-height: 1.2; }
+  .bar p { margin: 4px 0 0; color: var(--app-muted); }
+  .rows { list-style: none; margin: 0; padding: 0 20px; }
+  .rows button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 56px;
+    padding: 0 4px; border: 0; border-bottom: 1px solid var(--app-line); background: none; color: inherit; font: inherit; }
+  .cta { margin: 16px 20px; min-height: 52px; width: calc(100% - 40px); border: 0; border-radius: 14px;
+    background: var(--app-brand); color: var(--app-on-brand); font: 600 17px/1 system-ui, sans-serif; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 20px; }
+  .cards button { min-height: 120px; padding: 16px; border: 1px solid var(--app-line); border-radius: 16px;
+    background: var(--app-surface); color: inherit; font: inherit; text-align: left; }
+  .tabbar { display: flex; margin-top: auto; border-top: 1px solid var(--app-line); }
+  .tabbar button { flex: 1; min-height: 56px; border: 0; background: none; color: var(--app-muted); font: inherit; }
+  .tabbar button[aria-current="page"] { color: var(--app-ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <h1>What is being decided, round 1</h1>
+  <nav class="tabs" aria-label="Options"></nav>
+  <label>Theme
+    <select id="theme"><option value="">system</option><option>light</option><option>dark</option></select>
+  </label>
+</header>
+
+<!-- One section per option, two to four of them. Tabs are built from these. -->
+<section data-option="A" data-title="A · list" aria-label="Option A">
+  <div data-frame>
+    <div class="status-bar" data-safe-area></div>
+    <div class="screen">
+      <div class="bar"><h2>Practice</h2><p>Pick up where you stopped.</p></div>
+      <ul class="rows">
+        <li><button data-testid="a-topic-patterns">Patterns <span aria-hidden="true">›</span></button></li>
+        <li><button data-testid="a-topic-matrices">Matrices <span aria-hidden="true">›</span></button></li>
+        <li><button data-testid="a-topic-vocabulary">Vocabulary <span aria-hidden="true">›</span></button></li>
+      </ul>
+      <button class="cta" data-testid="a-start">Start a test</button>
+    </div>
+    <div class="home-indicator" data-safe-area></div>
+  </div>
+  <div class="aspects"><h2>Aspects</h2><ul><li>one list</li><li>start button under the list</li><li>no tab bar</li><li>title states the job</li></ul></div>
+</section>
+
+<section data-option="B" data-title="B · cards" aria-label="Option B" hidden>
+  <div data-frame>
+    <div class="status-bar" data-safe-area></div>
+    <div class="screen">
+      <div class="bar"><h2>Practice</h2></div>
+      <div class="cards">
+        <button data-testid="b-topic-patterns">Patterns</button>
+        <button data-testid="b-topic-matrices">Matrices</button>
+      </div>
+      <button class="cta" data-testid="b-start">Start a test</button>
+    </div>
+    <nav class="tabbar" aria-label="Sections">
+      <button data-testid="b-tab-practice" aria-current="page">Practice</button>
+      <button data-testid="b-tab-results">Results</button>
+    </nav>
+    <div class="home-indicator" data-safe-area></div>
+  </div>
+  <div class="aspects"><h2>Aspects</h2><ul><li>topic cards</li><li>bottom tab bar</li><li>start button above the fold</li><li>less text</li></ul></div>
+</section>
+
+<script>
+  const panels = Array.from(document.querySelectorAll("[data-option]"));
+  const tabs = panels.map((panel) => {
+    const tab = document.createElement("button");
+    tab.textContent = panel.dataset.title || `Option ${panel.dataset.option}`;
+    tab.addEventListener("click", () => show(panel));
+    document.querySelector(".tabs").append(tab);
+    return tab;
+  });
+  function show(current) {
+    panels.forEach((panel, i) => {
+      panel.hidden = panel !== current;
+      tabs[i].setAttribute("aria-selected", String(panel === current));
+    });
+  }
+  show(panels[0]);
+  document.getElementById("theme").addEventListener("change", (event) => {
+    if (event.target.value) document.documentElement.dataset.theme = event.target.value;
+    else delete document.documentElement.dataset.theme;
+  });
+</script>
+</body>
+</html>

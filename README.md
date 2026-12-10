@@ -52,6 +52,7 @@ the version it started with.
 | `terraform` | infrastructure as code, which does **not** use the hexagon |
 | `workflow` | pitch → research → decision → plan → implement → postmortem |
 | `research` | a decision depends on something you do not know yet |
+| `ui` | a slice changes a screen: mockups in the app's palette first, and one accessibility gate for the mockup and the built screen, web or app |
 | `postmortem` | something shipped, or a claim turned out wrong |
 | `lint` | format, lint and type checks, stack detected not configured |
 | `pitch` | `/hexagram:pitch` writes step 1 of the loop: the problem, the scope's out-list, and what would count as done |

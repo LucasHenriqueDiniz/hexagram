@@ -13,8 +13,8 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # board/ holds the sync's suite, diagrams/ the icon stamper, hooks/ the shell hooks that carry logic,
-# workflow/ the plan checks.
-GROUPS = ("board", "diagrams", "hooks", "workflow")
+# ui/ the tokens and the accessibility gate, workflow/ the plan checks.
+GROUPS = ("board", "diagrams", "hooks", "ui", "workflow")
 sys.path.insert(0, HERE)
 for group in GROUPS:
     sys.path.insert(0, os.path.join(HERE, group))
