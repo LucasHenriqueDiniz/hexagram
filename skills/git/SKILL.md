@@ -24,6 +24,11 @@ was copied. What enforces it is `.githooks/commit-msg`, wired with `git config c
 once. It strips the trailer no matter who commits. The plugin's
 `PreToolUse` hook is a second net and covers only commits made through Claude Code.
 
+**Neither runs on replayed commits.** `git cherry-pick`, a plain `git rebase` pick, `git am` and
+`git revert --edit` bypass `commit-msg` — git's sequencer never consults it. A trailer that arrives
+from a branch, a patch or a PR made before the hook existed lands verbatim. Check an imported range:
+`git log --format=%B <range> | grep -iE 'anthropic\.com|Generated with \[Claude'`
+
 If a commit deserves credit, the credit is its author's. A **human** co-author trailer is untouched.
 
 ## Who changes what
