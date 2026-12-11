@@ -44,9 +44,7 @@ docs/research/<topic>/
 `<topic>` is a kebab-case slug in English, and it is what the whole thing is called from then on. Date
 it as `YYYY-MM-DD-<topic>/` when the answer will age — a price, a limit, a vendor's behaviour.
 
-**Research done because a client pays for the work branches with everything else**:
-`docs/clients/<client>/research/<topic>/`, where a repo separates client work that way. See the
-`workflow` skill.
+Client-paid research goes under `docs/clients/<client>/research/`; the `workflow` skill has the rule.
 
 **A fetch file is a record, not a summary.** Keep what the page actually said, quoted. The reason to
 keep it is that the page will change, be paywalled, or disappear, and then this file is the only

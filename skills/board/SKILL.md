@@ -133,12 +133,8 @@ the habit it asks for and the flag that shows when the habit slipped.
 
 ## An epic is a label, not a card
 
-**A pitch on the board would be a card in Doing.** It carries `status: active`, so it takes the only
-WIP slot; the renderer would need an `EPIC` badge meaning *"do not read this as work in progress"*,
-and each repo's Definition of Workflow a line saying the epic does not count. Three patches for one
-mistake.
-
-An epic is not work. It is a grouping, it already lives in a file, and it stays there. Its slices name
+**A pitch on the board would be a card in Doing**: it carries `status: active`, so it would take the
+only WIP slot. An epic is not work. It is a grouping, it already lives in a file, and it stays there. Its slices name
 it in their own titles:
 
 ```
@@ -159,9 +155,6 @@ epic: checkout       # optional. Defaults to the directory name.
 The sync will not apply a label twice, so a title that already carries one is left alone. A slice in a
 directory with no pitch keeps its own title — grouping is optional, and an ungrouped card is not
 broken.
-
-**Card relations are gone with it.** There is no parent to link to, so a sync is now **one pass**
-rather than two: the second existed only because a pass that creates cards cannot also link them.
 
 **`board: false` exists for one shape that otherwise appears twice.** A superpowers plan broken into
 slices is on the board as itself *and* as its eight children, and the duplicate is noise no column
@@ -237,18 +230,8 @@ else, for the renumbering reason below.
 
 ## Doing holds one card
 
-Limiting work in progress is the one practice here that is not a preference. The Kanban Guide lists
-it among the mandatory practices — *"Kanban system members must explicitly control the number of work
-items in a workflow from started to finished"* — and the personal-kanban literature names what a
-board without one becomes: *"a prettier task list"*, because four cards in Doing is not four tasks,
-it is four unresolved contexts.
-
-`--init` sets `--wip-limit 1` on Doing. One, because the audience is one person.
-
-**The limit works only because epics are not cards.** `kanban` counts cards rather than kinds, so an
-epic in Doing would hold the only slot and every task that wanted Doing would be rejected at creation.
-A bigger number does not fix that; keeping epics off the board does. With only tasks on the board,
-the cap means what it says.
+`--init` sets `--wip-limit 1` on Doing: one person, one open context at a time. The limit means what
+it says only because epics are not cards; an epic in Doing would hold the only slot.
 
 Exceeding it is a real refusal, and the sync reports it as one. The limit is set at init and never by
 the sync, so one you change later is never quietly overwritten:
@@ -259,22 +242,16 @@ kanban .kanban.json column update "$COLUMN_ID" --clear-wip-limit
 
 ## Blocked keeps its column, and that is deliberate
 
-`status: blocked` never moves a card. **A Blocked column is a widely-documented anti-pattern**: it
-becomes a dumping ground, items go out of sight and out of mind, and — the argument that settles it —
-it *"artificially allows you to raise your WIP limits and thus defeats the entire point of having
-them"*. The practice instead is to leave the item where it is and mark it, keeping the blockage
-visible inside the stage it happened in.
-
-So a blocked card stays put and reports `Blocked` in its status. **On a board read by columns it
-therefore looks like whatever column it sits in**, and a card blocked before it was ever started is
-indistinguishable from one not yet picked up. Record the reason where a reader will find it — the
-document, or the repo's log — because the board will not carry it.
+`status: blocked` never moves a card. A Blocked column turns into a place where work goes out of sight,
+and it lets the WIP limit be raised by the back door. A blocked card stays put and reports `Blocked` in
+its status, so **on a board read by columns it looks like whatever column it sits in**: a card blocked
+before it was started is indistinguishable from one not yet picked up. Record the reason in the
+document or the repo's log, because the board will not carry it.
 
 ## What it will not do
 
-Sprints, story points, due dates, and cards for research or postmortems are all deliberately absent —
-see the pitch. Dropping estimation holds up on its own terms: counting finished items forecasts about
-as well as pointing them, and for one developer estimation has nobody to coordinate with.
+Sprints, story points, due dates, and cards for research or postmortems are deliberately absent (see
+the pitch).
 
 Cards are addressed **only by uuid**, never by the `PREFIX-N` identifier, which upstream corrupts if a
 board's card prefix is changed after cards exist; a CI check enforces that rather than trusting it.

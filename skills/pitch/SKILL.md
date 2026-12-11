@@ -23,9 +23,7 @@ writing anything — a pitch invented from an empty prompt is a template with a 
 
 `docs/pitches/<slug>.md`, with `<slug>` kebab-case, derived from the feature name.
 
-**Work that exists because a client pays for it branches the whole tree**:
-`docs/clients/<client>/pitches/<slug>.md`, where `<client>` is that client's folder name under
-`docs/clients/`. House work stays at the top level.
+Client-paid work goes under `docs/clients/<client>/pitches/`; the `workflow` skill has the rule.
 
 **Leave `kanban:` empty.** The `board` skill fills it with the card uuid on its first sync, and
 nothing else should ever write it. A repo that does not use the board simply leaves it blank.
