@@ -116,7 +116,8 @@ gated, before its code. The `ui` skill has the step, for the web and for React N
 frontmatter: `verified: <date> <commit> <what ran>: <the number>`. Once a repo uses the key, the
 `board` sync flags every done slice without one.
 
-**One green per session.** Every session ends with at least one binary thing that works: a passing test,
+**One green per implementation session.** A session that writes code ends with at least one binary
+thing that works (research and review sessions end on their own document instead): a passing test,
 a bench number, an endpoint that answers. The slice's `status:` records where the plan stands and the
 commit records what went green, so no separate progress file is required. A `docs/DEVLOG.md` is
 optional: keep one only if you read it back.
@@ -126,7 +127,8 @@ anti-scope-creep mechanism and it costs one line. The template ships the file wi
 
 ## 6. Postmortem
 
-`docs/postmortem/<slug>.md` when something ships, and also when a measurement turns out to be wrong.
+`docs/postmortem/<slug>.md` when a plan finishes or something cost more to learn than it should
+have, and also when a measurement turns out to be wrong.
 The second kind is worth more. The `postmortem` skill carries the shape and the
 two habits that keep these honest.
 

@@ -1,6 +1,6 @@
 ---
 name: postmortem
-description: Use when anything is finished and worth a record - a plan or slice completed, a bug fixed, an incident closed, a migration done, or a claim that turned out wrong. Writes what it cost to learn, tagged so it is findable when the same thing happens again.
+description: Use when something cost more to learn than it should have - a claim that turned out wrong, an incident closed, a bug that took a while to find, a migration done, or a whole plan finished. Not for a routine slice or an ordinary fix. Writes what it cost to learn, tagged so it is findable when the same thing happens again.
 allowed-tools: Bash, Read, Write, Edit, Glob, Grep
 ---
 
@@ -15,12 +15,13 @@ anything. (`${ARGUMENTS:-…}` does not help: the harness substitutes the bare n
 form.)
 
 
-**Everything that is already in the past belongs here**, not only outages:
+**What cost something to learn belongs here**, not only outages. A routine slice or an ordinary fix
+does not: its commit and its `verified:` line already say what happened.
 
 | kind | tag | when |
 |---|---|---|
-| a plan or a slice finished | `kind/plan` | the checkpoints are green and the thing runs |
-| a bug fixed | `kind/bugfix` | especially one that took a while to find |
+| a plan finished | `kind/plan` | all its slices are done and the thing runs |
+| a bug fixed | `kind/bugfix` | one that took a while to find, or whose cause was not where it looked |
 | an incident | `kind/incident` | something broke in front of someone |
 | a migration or a move | `kind/migration` | data moved, a service moved, a rename landed |
 | **a claim that was wrong** | `kind/wrong-claim` | you asserted something, acted on it, and it was false |
