@@ -5,20 +5,13 @@ description: Use when writing or reviewing application code and a structural que
 
 # The Deterministic Hexagon
 
-**Canonical spec: <https://imgabriel.dev/architecture/>. Read it once.** This skill is the enforced
-summary: the invariants, the checks, and where a project records its own decisions.
+**Canonical spec: <https://imgabriel.dev/architecture/>, written for people.** This skill is the
+enforced summary: the invariants, the checks, and where a project records its own decisions. Work
+from it; open the page only when a question is not settled here.
 
-**That page returns 403 to an agent fetcher and 200 to a browser.** Cloudflare bot management
-blocks the `ClaudeBot` and `Claude-User` signatures, so a plain fetch fails and the failure looks
-like the page is gone rather than like a block. Fetch it with a browser User-Agent instead:
-
-```bash
-curl -sL -A 'Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/126.0 Safari/537.36' \
-  https://imgabriel.dev/architecture/
-```
-
-If that also fails, **work from this skill and say you could not reach the canonical text** —
-do not present the summary as if it were the spec.
+The site answers agent fetchers with 403 (Cloudflare bot management), and that failure looks like
+the page is gone rather than like a block. When you could not read it, **say so** — do not present
+the summary as if it were the spec.
 
 > **Scope:** application code. Infrastructure follows Terraform module organization, not the hexagon.
 
